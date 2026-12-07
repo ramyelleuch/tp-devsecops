@@ -1,7 +1,7 @@
-package com.tp;
-
-public class Main {
-    public static void main(String[] args) {
-        System.out.println("Hello DevSecOps !");
-    }
-}
+FROM eclipse-temurin:21-jre-jammy
+WORKDIR /app
+COPY target/*.jar app.jar
+RUN useradd -r -u 1001 appuser
+USER appuser
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","app.jar"]
